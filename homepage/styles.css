@@ -151,3 +151,26 @@ h1 em,h2 em{color:#52e1fe}
 @media(max-width:680px){
   #diagrams.section-wrap{padding-inline:20px}
 }
+
+
+/* Service guide beside the full-width architecture reference. */
+#diagrams.section-wrap{width:100%;padding-inline:clamp(20px,3vw,48px)}
+#diagrams .diagram-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);align-items:stretch;gap:18px;width:100%}
+#diagrams .diagram-feature{width:100%;align-self:start}
+#diagrams .diagram-feature>a{min-height:0;width:100%}
+#diagrams .diagram-feature img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.service-guide{min-width:0;padding:20px 22px;border:1px solid #303036;border-radius:12px;background:linear-gradient(160deg,#111113,#080809);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.service-guide-head{display:flex;flex-direction:column;gap:5px;padding-bottom:14px;border-bottom:1px solid #303036}
+.service-guide-head>span,.service-guide-foot>span{font:500 9px var(--mono);letter-spacing:.15em;color:#52e1fe}
+.service-guide-head small{font:8px var(--mono);letter-spacing:.06em;color:#71717a}
+.service-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid #242428}
+.service-number{display:grid;place-items:center;width:25px;height:25px;border:1px solid #3f3f46;border-radius:6px;color:#52e1fe;font:9px var(--mono)}
+.service-item h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:0 0 5px;font-size:13px;letter-spacing:-.025em}
+.service-item h3 small{color:#a1a1aa;font-size:9px;font-weight:500;letter-spacing:0}
+.service-item p{margin:0;color:#a1a1aa;font-size:10px;line-height:1.65}
+.service-caveat .service-number{color:#ffb86a;border-color:#6b4c2c}
+.service-caveat h3 small{color:#ffb86a}
+.service-guide-foot{padding-top:14px}
+.service-guide-foot p{margin:6px 0 0;color:#a1a1aa;font-size:10px;line-height:1.65}
+@media(max-width:1000px){#diagrams .diagram-layout{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:12px}.service-guide{padding:16px}}
+@media(max-width:760px){#diagrams .diagram-layout{grid-template-columns:1fr}.service-guide{padding:18px}#diagrams.section-wrap{padding-inline:20px}}
