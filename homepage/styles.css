@@ -341,3 +341,29 @@ body{min-height:100vh}
     gap:17px;
   }
 }
+
+
+/* Architecture introduction: give the supporting copy enough width for two lines. */
+#architecture .section-heading{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,4vw,56px);
+}
+#architecture .section-heading>p{
+  max-width:none;
+  margin:0;
+  font-size:13px;
+  line-height:1.7;
+}
+@media(max-width:900px){
+  #architecture .section-heading{
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+    gap:24px;
+  }
+}
+@media(max-width:680px){
+  #architecture .section-heading{
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+}
