@@ -14,10 +14,10 @@
  */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "v2-home-security-uk",
+  "name": "venomancer",
   "main": "worker/index.js",
-  "compatibility_date": "2025-11-01",
-  "workers_dev": true,
+  "compatibility_date": "2025-12-01",
+  "workers_dev": false,
   "services": [
     { "binding": "MEEPO_2", "service": "meepo-2" }
   ],
