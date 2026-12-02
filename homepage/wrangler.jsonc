@@ -21,9 +21,6 @@
   "services": [
     { "binding": "MEEPO", "service": "meepo-2" }
   ],
-  "services": [
-    { "binding": "MEEPO", "service": "meepo-2" }
-  ],
   "preview_urls": false,
   "assets": {
     "directory": ".",
