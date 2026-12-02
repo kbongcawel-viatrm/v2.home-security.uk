@@ -827,3 +827,28 @@ body{min-height:100vh}
     text-align:left;
   }
 }
+
+
+/* Site-wide typeface refresh: Oxanium for interface and editorial text. */
+:root{
+  --sans:"Oxanium",ui-sans-serif,system-ui,sans-serif;
+}
+body,
+button,
+input,
+select,
+textarea{
+  font-family:"Oxanium",ui-sans-serif,system-ui,sans-serif;
+}
+h1,h2,h3,h4,h5,h6,
+.brand,
+.nav-links,
+.button,
+.hero-lead,
+.section-heading>p,
+.feature-card,
+.service-guide,
+.workflow-section,
+.site-footer{
+  font-family:"Oxanium",ui-sans-serif,system-ui,sans-serif;
+}
