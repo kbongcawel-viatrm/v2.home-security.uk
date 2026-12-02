@@ -18,6 +18,9 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-11-01",
   "workers_dev": true,
+  "services": [
+    { "binding": "MEEPO", "service": "meepo-2" }
+  ],
   "preview_urls": false,
   "assets": {
     "directory": ".",
