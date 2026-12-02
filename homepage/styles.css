@@ -122,3 +122,32 @@ h1 em,h2 em{color:#52e1fe}
  .section-pad{padding-block:76px}
  .cta-card{background:#0f0f10}
 }
+
+
+/* Full-width architecture reference: use the full content canvas and preserve the complete diagram. */
+#diagrams.section-wrap{
+  width:100%;
+  padding-inline:clamp(20px,5vw,76px);
+}
+#diagrams .diagram-gallery{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+}
+#diagrams .diagram-feature{
+  width:100%;
+}
+#diagrams .diagram-feature>a{
+  min-height:0;
+  width:100%;
+}
+#diagrams .diagram-feature img{
+  display:block;
+  width:100%;
+  max-height:none;
+  height:auto;
+  object-fit:contain;
+}
+@media(max-width:680px){
+  #diagrams.section-wrap{padding-inline:20px}
+}
