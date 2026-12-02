@@ -25,9 +25,20 @@
 <article class="feature-card"><div class="feature-icon icon-shield">⌑</div><div class="feature-index">03 / GOVERN</div><h3>Human-approved changes</h3><p>Generated rule and playbook drafts are policy-validated, reviewed and explicitly approved before use.</p><div class="approval-art"><span class="approval-node">AI DRAFT</span><span class="approval-arrow">→</span><span class="approval-node approval-human">HUMAN REVIEW</span><span class="approval-arrow">→</span><span class="approval-node approval-safe">APPROVAL</span></div></article></div></section>
 
 <section id="diagrams" class="section-wrap section-pad">
-<div class="section-heading"><div><div class="eyebrow">02 — VISUAL REFERENCE</div><h2>The stack,<br><em>at a glance.</em></h2></div><p>A single architecture reference showing the security components and how telemetry moves through the stack.</p></div>
-<div class="diagram-gallery">
+<div class="section-heading"><div><div class="eyebrow">02 — VISUAL REFERENCE</div><h2>The stack,<br><em>at a glance.</em></h2></div><p>A single architecture reference, alongside a concise guide to each service and its role in the security pipeline.</p></div>
+<div class="diagram-layout">
 <figure class="diagram-feature"><a href="assets/stack.jpeg" target="_blank" rel="noreferrer"><img src="assets/stack.jpeg" alt="Home Security Stack component and data flow diagram"></a><figcaption><span>02 / STACK DESIGN</span><b>Components and data flow</b><small>Security telemetry, analysis and response workflow</small></figcaption></figure>
+<aside class="service-guide" aria-label="Service descriptions">
+<div class="service-guide-head"><span>COMPONENT GUIDE</span><small>DETECT → COLLECT → ANALYZE → RESPOND</small></div>
+<article class="service-item"><span class="service-number">01</span><div><h3>Firewalld <small>Network firewall</small></h3><p>Controls inbound and outbound access at the host. Approved rules can restrict exposed services, ports and suspicious IP addresses.</p></div></article>
+<article class="service-item"><span class="service-number">02</span><div><h3>Suricata <small>Network IDS</small></h3><p>Inspects network traffic against detection rules and emits structured EVE JSON events for suspicious connections, scans and known threat patterns.</p></div></article>
+<article class="service-item"><span class="service-number">03</span><div><h3>Fluent Bit <small>Log collection and forwarding</small></h3><p>Collects Suricata events and selected host logs, enriches and routes them to the central observability store.</p></div></article>
+<article class="service-item"><span class="service-number">04</span><div><h3>OpenObserve <small>Logs, metrics and traces</small></h3><p>Stores and indexes security telemetry so events can be searched, correlated and explored through dashboards.</p></div></article>
+<article class="service-item"><span class="service-number">05</span><div><h3>Ollama <small>Local AI inference</small></h3><p>Runs the language model locally. The security analysis worker sends bounded log batches for pattern analysis without relying on a hosted inference API.</p></div></article>
+<article class="service-item"><span class="service-number">06</span><div><h3>Security AI <small>Analysis and recommendations</small></h3><p>Reviews recent security and host events, then writes structured, review-only findings and proposed rule changes to OpenObserve.</p></div></article>
+<article class="service-item service-caveat"><span class="service-number">07</span><div><h3>Fail2ban <small>Automated IP banning</small></h3><p>Designed to ban repeat offenders based on log patterns. The current generated blocked-IP list is not connected to a Fail2ban jail/action, so automatic bans are not active through this handoff.</p></div></article>
+<div class="service-guide-foot"><span>HUMAN APPROVAL REQUIRED</span><p>AI output is advisory. Review and validate proposed changes before applying firewall or detection-rule updates.</p></div>
+</aside>
 </div>
 </section>
 <section id="architecture" class="architecture-section"><div class="section-wrap section-pad"><div class="section-heading"><div><div class="eyebrow">02 — ARCHITECTURE</div><h2>From raw event<br><em>to reviewed insight.</em></h2></div><p>Host-native sensors feed a lightweight container stack. The AI worker assesses evidence; a separate handoff keeps changes outside the privileged execution path.</p></div>
