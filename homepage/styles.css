@@ -1085,3 +1085,22 @@ a{color:inherit}
   .site-header .brand-wordmark{font-size:17px}
   .site-header .brand-mark{width:30px;height:30px;flex-basis:30px}
 }
+
+
+/* Light LinkedIn contact action */
+.hero-actions .button-contact{
+  background:#fafefb;
+  color:#081e0c;
+  border:1px solid rgba(250,254,251,.9);
+  box-shadow:0 8px 28px rgba(0,0,0,.16);
+}
+.hero-actions .button-contact:hover{
+  background:#dff7e5;
+  border-color:#38cc57;
+  color:#081e0c;
+  transform:translateY(-2px);
+}
+.hero-actions .button-contact span{
+  color:#16752b;
+  font-size:15px;
+}
