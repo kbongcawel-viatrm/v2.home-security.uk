@@ -769,3 +769,61 @@ body{min-height:100vh}
     text-align:left;
   }
 }
+
+
+/* Visual reference heading — title first, full-width centered description beneath. */
+#diagrams .section-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:22px;
+  margin-bottom:42px;
+  text-align:left;
+}
+#diagrams .section-heading>div{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+#diagrams .section-heading h2{
+  display:block;
+  width:100%;
+  margin:16px 0 0;
+  font-size:clamp(38px,4.2vw,58px);
+  line-height:1.05;
+  letter-spacing:-.065em;
+  white-space:normal;
+  text-align:left;
+}
+#diagrams .section-heading h2 em{
+  display:inline;
+  white-space:nowrap;
+}
+#diagrams .section-heading>p{
+  display:block;
+  width:min(100%,980px);
+  max-width:980px;
+  margin:0 auto;
+  justify-self:auto;
+  align-self:center;
+  text-align:center;
+  white-space:normal;
+  font-size:clamp(15px,1.2vw,17px);
+  line-height:1.75;
+  color:#a1a1aa;
+}
+@media(max-width:680px){
+  #diagrams .section-heading{
+    gap:16px;
+    margin-bottom:30px;
+  }
+  #diagrams .section-heading h2{
+    font-size:clamp(34px,9vw,46px);
+  }
+  #diagrams .section-heading>p{
+    width:100%;
+    font-size:14px;
+    line-height:1.7;
+    text-align:left;
+  }
+}
