@@ -313,3 +313,31 @@ body{min-height:100vh}
 @media(prefers-reduced-motion:reduce){
   .hero-video-player{animation:none}
 }
+
+
+/* Keep the architecture introduction on one line on desktop. */
+#diagrams .section-heading{
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:end;
+  gap:clamp(32px,5vw,84px);
+}
+#diagrams .section-heading>p{
+  max-width:none;
+  white-space:nowrap;
+  font-size:13px;
+}
+@media(max-width:900px){
+  #diagrams .section-heading{
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+    gap:28px;
+  }
+  #diagrams .section-heading>p{
+    white-space:normal;
+  }
+}
+@media(max-width:680px){
+  #diagrams .section-heading{
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+}
