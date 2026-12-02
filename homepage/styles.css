@@ -1137,3 +1137,87 @@ a{color:inherit}
   .trust-inner>span{font-size:9px}
   .trust-inner b{font-size:13px}
 }
+
+
+/* Controlled workflow — rebalance vertical rhythm and card spacing. */
+#workflow .section-wrap.section-pad{
+  padding-top:clamp(112px,11vw,148px);
+  padding-bottom:clamp(96px,9vw,124px);
+}
+#workflow .section-heading{
+  gap:24px;
+  margin-bottom:64px;
+}
+#workflow .section-heading h2{
+  margin-top:20px;
+}
+#workflow .section-heading>p{
+  max-width:780px;
+  line-height:1.85;
+}
+#workflow .workflow-steps{
+  column-gap:30px;
+  row-gap:28px;
+}
+#workflow .workflow-steps article{
+  padding:28px 20px 26px 0;
+}
+#workflow .workflow-steps article:not(:last-child):after{
+  right:12px;
+}
+#workflow .step-icon{
+  margin:24px 0 20px;
+}
+#workflow .workflow-steps h3{
+  margin-bottom:10px;
+}
+#workflow .workflow-steps p{
+  max-width:230px;
+  margin-bottom:0;
+  line-height:1.75;
+}
+#workflow .workflow-callout{
+  margin-top:58px;
+  padding:30px 34px;
+  gap:32px;
+}
+#workflow .workflow-callout h3{
+  margin:12px 0 8px;
+}
+#workflow .workflow-callout p{
+  line-height:1.75;
+}
+@media(max-width:900px){
+  #workflow .section-heading{margin-bottom:48px}
+  #workflow .workflow-steps{column-gap:18px}
+  #workflow .workflow-steps article{padding-right:12px}
+  #workflow .workflow-callout{margin-top:44px;padding:26px}
+}
+@media(max-width:680px){
+  #workflow .section-wrap.section-pad{
+    padding-top:84px;
+    padding-bottom:78px;
+  }
+  #workflow .section-heading{
+    gap:16px;
+    margin-bottom:36px;
+  }
+  #workflow .workflow-steps{
+    row-gap:22px;
+    column-gap:14px;
+  }
+  #workflow .workflow-steps article{
+    padding:20px 10px 16px 0;
+  }
+  #workflow .step-icon{
+    margin:18px 0 15px;
+  }
+  #workflow .workflow-steps p{
+    line-height:1.65;
+  }
+  #workflow .workflow-callout{
+    margin-top:34px;
+    padding:22px 20px;
+    gap:18px;
+  }
+}
