@@ -1052,3 +1052,36 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* Larger home-security.uk header identity */
+.site-header .brand{
+  gap:15px;
+  font-size:20px;
+  font-weight:750;
+  letter-spacing:.025em;
+  line-height:1;
+  white-space:nowrap;
+}
+.site-header .brand-wordmark{
+  display:inline-block;
+  font-family:"Oxanium",ui-sans-serif,system-ui,sans-serif;
+  font-size:clamp(18px,1.55vw,23px);
+  font-weight:750;
+  letter-spacing:.015em;
+  color:var(--text);
+}
+.site-header .brand-mark{
+  width:34px;
+  height:34px;
+  gap:4px;
+  flex:0 0 34px;
+}
+.site-header .brand-mark i{
+  border-radius:4px;
+}
+@media(max-width:680px){
+  .site-header .brand{gap:11px}
+  .site-header .brand-wordmark{font-size:17px}
+  .site-header .brand-mark{width:30px;height:30px;flex-basis:30px}
+}
