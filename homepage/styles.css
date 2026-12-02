@@ -367,3 +367,113 @@ body{min-height:100vh}
     gap:17px;
   }
 }
+
+
+/* Cinematic hero brand film */
+.hero-visual.hero-video{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-width:0;
+  aspect-ratio:16/10;
+  height:auto;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid rgba(82,225,254,.26);
+  border-radius:12px;
+  background:#050708;
+  box-shadow:0 28px 90px rgba(0,0,0,.56),0 0 0 1px rgba(255,255,255,.025) inset,0 0 58px rgba(82,225,254,.075);
+}
+.hero-video-player{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#050708;
+}
+.hero-video-shade{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.24),transparent 26%,transparent 65%,rgba(0,0,0,.48));
+}
+.hero-video-caption{
+  position:absolute;
+  z-index:2;
+  left:clamp(12px,2vw,24px);
+  bottom:clamp(12px,2vw,22px);
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  max-width:calc(100% - 24px);
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:5px;
+  background:rgba(0,0,0,.58);
+  color:#e4e4e7;
+  font:500 8px var(--mono);
+  letter-spacing:.13em;
+  backdrop-filter:blur(12px);
+}
+.hero-video-caption i{
+  width:3px;height:3px;border-radius:50%;background:#52e1fe;opacity:.8;
+}
+.caption-status{
+  width:6px;height:6px;flex:0 0 6px;border-radius:50%;
+  background:#52e1fe;box-shadow:0 0 10px rgba(82,225,254,.8);
+}
+.hero-video-index{
+  position:absolute;z-index:2;top:16px;right:18px;
+  color:rgba(255,255,255,.72);font:8px var(--mono);letter-spacing:.15em;
+  text-shadow:0 1px 8px #000;
+}
+.hero-video-player::-webkit-media-controls-panel{
+  background:linear-gradient(transparent,rgba(0,0,0,.82));
+}
+@media(max-width:900px){
+  .hero-video-caption{left:10px;bottom:10px;font-size:7px;gap:7px}
+  .hero-video-index{top:12px;right:12px}
+}
+@media(max-width:680px){
+  .hero-visual.hero-video{border-radius:8px}
+  .hero-video-caption{font-size:7px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-video-player{animation:none}
+}
+
+/* Architecture supporting copy centered beneath the title. */
+#architecture .architecture-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  text-align:center;
+  margin-bottom:42px;
+}
+#architecture .architecture-heading>div{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+#architecture .architecture-heading h2{
+  margin-top:16px;
+}
+#architecture .architecture-heading>p{
+  width:min(900px,100%);
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+  font-size:clamp(15px,1.35vw,17px);
+  line-height:1.75;
+  color:#a1a1aa;
+}
+@media(max-width:680px){
+  #architecture .architecture-heading{gap:14px;margin-bottom:30px}
+  #architecture .architecture-heading>p{font-size:14px;line-height:1.7}
+}
