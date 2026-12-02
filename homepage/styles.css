@@ -647,3 +647,47 @@ body{min-height:100vh}
   .hero-background-video{display:none}
   .hero.hero-video-background{background:#03090d}
 }
+
+
+/* Visual reference heading: keep its description beside the title, not at the far edge. */
+#diagrams .section-heading{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);
+  align-items:center;
+  justify-content:initial;
+  column-gap:clamp(32px,5vw,76px);
+  row-gap:20px;
+}
+#diagrams .section-heading>div{
+  min-width:0;
+}
+#diagrams .section-heading>p{
+  width:100%;
+  max-width:560px;
+  margin:0;
+  justify-self:start;
+  align-self:center;
+  white-space:normal;
+  text-align:left;
+  font-size:14px;
+  line-height:1.8;
+}
+@media(max-width:900px){
+  #diagrams .section-heading{
+    grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);
+    column-gap:28px;
+  }
+  #diagrams .section-heading>p{
+    font-size:13px;
+  }
+}
+@media(max-width:680px){
+  #diagrams .section-heading{
+    grid-template-columns:1fr;
+    row-gap:16px;
+  }
+  #diagrams .section-heading>p{
+    max-width:100%;
+    font-size:13px;
+  }
+}
