@@ -1,9 +1,10 @@
-# Files excluded from the Cloudflare Workers asset upload.
-# Site content only: index.html, styles.css, script.js, assets/.
-README.md
+worker/
 wrangler.jsonc
-.assetsignore
 package.json
 package-lock.json
+rules.yaml
+README.md
+.assetsignore
 node_modules/
-dist/
+.git/
+.github/
