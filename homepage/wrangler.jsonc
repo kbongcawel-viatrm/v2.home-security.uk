@@ -1,35 +1,44 @@
-/**
- * Cloudflare Workers configuration for the v2.home-security.uk homepage.
- *
- * Static-assets Worker with a minimal entry point (worker/index.js) that
- * serves files from ./ via env.ASSETS.fetch(). `wrangler deploy` from
- * homepage/ uploads every file here except those listed in `.assetsignore`
- * (repo documentation) and the Wrangler config itself (always excluded).
- *
- * Deployed by .github/workflows/deploy-homepage.yml, which requires the
- * GitHub secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
- *
- * The custom_domain route attaches the Worker to v2.home-security.uk in the
- * home-security.uk zone; Wrangler provisions the DNS record on first deploy.
- */
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "venomancer",
-  "main": "worker/index.js",
-  "compatibility_date": "2025-12-01",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+
   "workers_dev": false,
-  "services": [
-    { "binding": "MEEPO_2", "service": "meepo-2" }
-  ],
   "preview_urls": false,
+
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none",
-    "run_worker_first": false
+    "run_worker_first": true
   },
+
+  "services": [
+    {
+      "binding": "MEEPO_2",
+      "service": "meepo-2",
+      "environment": "production"
+    }
+  ],
+
   "routes": [
-    { "pattern": "v2.home-security.uk", "custom_domain": true }
-  ]
+    {
+      "pattern": "v2.home-security.uk",
+      "custom_domain": true
+    }
+  ],
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
 }
