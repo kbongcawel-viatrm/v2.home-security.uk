@@ -174,3 +174,45 @@ h1 em,h2 em{color:#52e1fe}
 .service-guide-foot p{margin:6px 0 0;color:#a1a1aa;font-size:10px;line-height:1.65}
 @media(max-width:1000px){#diagrams .diagram-layout{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:12px}.service-guide{padding:16px}}
 @media(max-width:760px){#diagrams .diagram-layout{grid-template-columns:1fr}.service-guide{padding:18px}#diagrams.section-wrap{padding-inline:20px}}
+
+
+/* Typography refresh — technical, editorial and aligned with the observability theme. */
+:root{
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+}
+body{font-family:var(--sans);letter-spacing:-.018em}
+.hero-title{
+  max-width:680px;
+  margin:22px 0 20px;
+  font-family:var(--sans);
+  font-size:clamp(46px,5.2vw,68px);
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.075em;
+  text-wrap:balance;
+}
+.hero-title em{
+  color:var(--cyan);
+  font-style:normal;
+  font-weight:500;
+}
+.hero-lead{
+  max-width:490px;
+  font-size:clamp(15px,1.35vw,17px);
+  line-height:1.75;
+  letter-spacing:-.025em;
+  color:#b4b4bc;
+}
+.hero-meta,.eyebrow,.mini-label,.status,.orbit-label,.visual-caption,
+.feature-index,.pipeline small,.service-guide-head,.service-number,
+.dash-topline small,.panel-head small,.site-footer>span{
+  font-family:var(--mono);
+}
+@media(max-width:900px){
+  .hero-title{font-size:clamp(44px,5.6vw,58px)}
+}
+@media(max-width:680px){
+  .hero-title{font-size:clamp(42px,11.5vw,58px);line-height:1.04}
+  .hero-lead{font-size:14px;line-height:1.75}
+}
