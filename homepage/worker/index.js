@@ -1,7 +1,7 @@
 export default {
   async fetch(request, env) {
-    // Service binding is available for future request inspection without
-    // changing the current static homepage response path.
+    // MEEPO is available as a service binding for request inspection.
+    // Preserve the existing homepage response path.
     return env.ASSETS.fetch(request);
   }
 };
