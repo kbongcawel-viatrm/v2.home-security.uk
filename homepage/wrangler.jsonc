@@ -19,7 +19,7 @@
   "compatibility_date": "2025-11-01",
   "workers_dev": true,
   "services": [
-    { "binding": "MEEPO", "service": "meepo-2" }
+    { "binding": "MEEPO_2", "service": "meepo-2" }
   ],
   "preview_urls": false,
   "assets": {
