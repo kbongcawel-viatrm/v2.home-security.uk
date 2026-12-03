@@ -1,18 +1,18 @@
 /**
  * venomancer — static asset Worker with agentic request inspection.
  *
- * Each request is evaluated by the meepo-2 detection engine over a service
- * binding. High-confidence hits are rejected with 403; everything else falls
- * through to static assets.
+ * Dynamic requests are evaluated by the meepo-2 detection engine over a service
+ * binding. Static assets, including media files, bypass inspection and are served
+ * directly so large video requests and HTTP range requests are not delayed or blocked.
  */
 
 const BODY_CAP = 256 * 1024;
 
 /** Set false to skip inspection of static subresources (css/js/img/font). */
-const INSPECT_ASSETS = true;
+const INSPECT_ASSETS = false;
 
 const ASSET_EXT =
-  /\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$/i;
+  /\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|mp4|webm|mov|m4v|ogv|mp3|m4a|aac|wav|ogg|flac)$/i;
 
 function shouldInspect(request, url) {
   if (INSPECT_ASSETS) return true;
