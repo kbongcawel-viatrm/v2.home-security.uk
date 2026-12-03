@@ -8,7 +8,7 @@
 
 const BODY_CAP = 256 * 1024;
 
-/** Set false to skip inspection of static subresources (css/js/img/font). */
+/** Keep static subresources out of agent inspection; this includes media files. */
 const INSPECT_ASSETS = false;
 
 const ASSET_EXT =
